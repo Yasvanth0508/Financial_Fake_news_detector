@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-900: #020617;
+  --color-navy-950: #010409;
+  --color-neon-blue: #00f2ff;
+  --color-neon-purple: #bc13fe;
+}
+
+@layer base {
+  body {
+    @apply bg-navy-950 text-white selection:bg-neon-blue/30;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .glass-morphism {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)];
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-neon-blue to-neon-purple;
+  }
+
+  .btn-primary {
+    @apply relative px-6 py-3 rounded-full font-semibold transition-all duration-300 
+           bg-linear-to-r from-neon-blue to-neon-purple hover:scale-105 active:scale-95
+           shadow-[0_0_20px_rgba(0,242,255,0.3)] hover:shadow-[0_0_30px_rgba(188,19,254,0.5)];
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-full font-semibold transition-all duration-300
+           border border-white/20 hover:bg-white/10 hover:border-white/40;
+  }
+
+  .neon-border {
+    @apply border border-neon-blue/50 shadow-[0_0_10px_rgba(0,242,255,0.2)];
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
