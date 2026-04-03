@@ -12,3 +12,4 @@ youtube-transcript-api==0.6.2
 yfinance==0.2.40
 finnhub-python==2.4.20
 newsapi-python==0.2.7
+python-multipart==0.0.9
